@@ -10,6 +10,20 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script>
+<style>
+.languages:not([hidden]){display:flex;align-items:center;gap:4px;margin-left:clamp(10px,2vw,28px)}
+.languages button{display:grid;place-items:center;background:transparent;cursor:pointer;border:1px solid transparent;border-radius:9px;width:42px;height:40px;padding:0}
+.languages button:hover{background:var(--light)}
+.languages button[aria-pressed=true]{background:#e8efe3;border-color:var(--green)}
+.languages svg{width:26px;height:17px;border-radius:2px;box-shadow:0 0 0 1px #203d3320}
+.brand{margin-right:auto}
+html[lang=el]{--sans:Arial,sans-serif;--serif:Georgia,"DejaVu Serif",serif;overflow-wrap:anywhere}
+html[lang=el] .brand{font-family:Fraunces,serif}
+html[lang=el] h1{font-size:clamp(2rem,3.9vw,3.3rem)}
+@media(min-width:931px) and (max-width:1160px){nav{gap:1.45vw;font-size:.92rem}.bar.wrap{width:94%}}
+@media(max-width:930px){#menu{order:3;margin-left:6px}.languages{margin-left:0}}
+@media(max-width:760px){html[lang=el] h1{font-size:clamp(1.85rem,8.3vw,3rem)}}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -30,6 +44,14 @@
    <a href="#about" aria-current="location">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
    <a class="cv" href="Marina-Alchirch-CV.pdf" target="_blank" rel="noopener" aria-label="View CV (PDF, new tab)"><svg aria-hidden="true"><use href="#doc"/></svg>View CV</a>
   </nav>
+  <div class="languages" role="group" aria-label="Language" hidden>
+   <button type="button" lang="el" title="Ελληνικά" aria-label="Ελληνικά" aria-pressed="false">
+    <svg aria-hidden="true" viewBox="0 0 27 18"><path fill="#0d5eaf" d="M0 0h27v18H0z"/><path stroke="white" stroke-width="2" d="M10 3H27M10 7H27M0 11H27M0 15H27M0 5H10M5 0V10"/></svg>
+   </button>
+   <button type="button" lang="en" title="English" aria-label="English" aria-pressed="true">
+    <svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="white" stroke-width="6" d="M0 0L60 30M60 0L0 30"/><path fill="#c8102e" d="M0 0L30 15H25.53L0 2.236ZM60 30L30 15H34.47L60 27.764ZM60 0L30 15V12.764L55.528 0ZM0 30L30 15V17.236L4.472 30Z"/><path stroke="white" stroke-width="10" d="M30 0V30M0 15H60"/><path stroke="#c8102e" stroke-width="6" d="M30 0V30M0 15H60"/></svg>
+   </button>
+  </div>
  </div>
 </header>
 <main>
@@ -193,5 +215,110 @@
   </div>
  </div>
 </footer>
+<script>
+(() => {
+ const greek = {
+  "Pantia-Marina Alchirch · Computer Science at the University of Oklahoma": "Πάντια-Μαρίνα Αλχίρχ · Πληροφορική στο Πανεπιστήμιο της Οκλαχόμα",
+  "Skip to content": "Μετάβαση στο περιεχόμενο",
+  "About": "Προφίλ",
+  "Research": "Έρευνα",
+  "Publications": "Δημοσιεύσεις",
+  "Experience": "Εμπειρία",
+  "Skills": "Δεξιότητες",
+  "View CV": "Βιογραφικό",
+  "Pantia-Marina Alchirch": "Πάντια-Μαρίνα Αλχίρχ",
+  "University of Oklahoma": "Πανεπιστήμιο της Οκλαχόμα",
+  "I study how decision trees learn from imbalanced data streams, where some outcomes occur only rarely. I also investigate whether a single tree can explain the predictions of a random forest.": "Μελετώ πώς μαθαίνουν τα decision trees από μη ισορροπημένες ροές δεδομένων, όπου ορισμένες τιμές εμφανίζονται σπάνια. Εξετάζω επίσης αν ένα μόνο decision tree μπορεί να εξηγήσει τις προβλέψεις ενός random forest.",
+  "My advisor is": "Επιβλέπων της διατριβής μου είναι ο",
+  "Dr. Dimitrios I. Diochnos": "Dr. Dimitrios I. Diochnos",
+  "Get in touch": "Επικοινωνία",
+  "Research interests": "Ερευνητικά ενδιαφέροντα",
+  "Online learning": "Μάθηση σε ροές δεδομένων",
+  "How can a tree learn as observations arrive? I build models that update one example at a time, using Hoeffding trees in River and scikit-multiflow.": "Πώς μπορεί ένα decision tree να μαθαίνει καθώς καταφθάνουν νέες παρατηρήσεις; Αναπτύσσω μοντέλα που ενημερώνονται με κάθε νέο παράδειγμα, χρησιμοποιώντας Hoeffding trees στις βιβλιοθήκες River και scikit-multiflow.",
+  "Imbalanced regression": "Παλινδρόμηση σε μη ισορροπημένα δεδομένα",
+  "When most values fall in a narrow range, a model can overlook the extremes. I study how density estimates and oversampling help it learn from rare values.": "Όταν οι περισσότερες τιμές συγκεντρώνονται σε ένα στενό εύρος, ένα μοντέλο μπορεί να αγνοήσει τις ακραίες τιμές. Μελετώ πώς η εκτίμηση πυκνότητας και η υπερδειγματοληψία το βοηθούν να μαθαίνει από σπάνιες τιμές.",
+  "Interpretable ML": "Ερμηνεύσιμη μηχανική μάθηση",
+  "Can a small decision tree explain a random forest’s predictions? I compare the two models’ predictions and use LIME and SHAP to see which features matter to each.": "Μπορεί ένα μικρό decision tree να εξηγήσει τις προβλέψεις ενός random forest; Συγκρίνω τις προβλέψεις των δύο μοντέλων και χρησιμοποιώ τις μεθόδους LIME και SHAP για να εντοπίσω ποια χαρακτηριστικά επηρεάζουν κάθε μοντέλο.",
+  "DSFA track": "Ειδική συνεδρία DSFA",
+  "and Dimitrios I. Diochnos": "και Dimitrios I. Diochnos",
+  "We adapted kernel density estimation and hierarchical shrinkage to streaming decision trees. Density estimation consistently improved predictions early in the stream, while shrinkage offered limited gains.": "Προσαρμόσαμε την εκτίμηση πυκνότητας με πυρήνες και την ιεραρχική συρρίκνωση σε decision trees για ροές δεδομένων. Η εκτίμηση πυκνότητας βελτίωσε σταθερά τις προβλέψεις στα αρχικά στάδια της ροής, ενώ τα οφέλη της συρρίκνωσης ήταν περιορισμένα.",
+  "Paper (PDF)": "Άρθρο (PDF)",
+  "Code": "Κώδικας",
+  ", Dimitrios I. Diochnos and Katia Papakonstantinopoulou": ", Dimitrios I. Diochnos και Katia Papakonstantinopoulou",
+  "We tested whether an evolutionary algorithm could learn a simple class of Boolean functions under a wider range of input distributions than existing proofs covered. Our experiments showed convergence beyond those known cases.": "Εξετάσαμε αν ένας εξελικτικός αλγόριθμος μπορεί να μάθει μια απλή κλάση συναρτήσεων Boole για περισσότερες κατανομές εισόδου από όσες κάλυπταν οι υπάρχουσες αποδείξεις. Στα πειράματά μας παρατηρήσαμε σύγκλιση και πέρα από τις ήδη γνωστές περιπτώσεις.",
+  "Talks & posters": "Ομιλίες και αφίσες",
+  "— Greeks in AI, Athens (poster, July 2026), PAKDD/DSFA, Hong Kong (talk, June 2026), and DISC Annual Symposium, University of Oklahoma (poster, April 2026).": "— Greeks in AI, Αθήνα (αφίσα, Ιούλιος 2026), PAKDD/DSFA, Χονγκ Κονγκ (ομιλία, Ιούνιος 2026) και ετήσιο συμπόσιο DISC, Πανεπιστήμιο της Οκλαχόμα (αφίσα, Απρίλιος 2026).",
+  "— 5th Summit on Gender Equality in Computing, Athens (talk and poster, June 2023).": "— 5ο Summit on Gender Equality in Computing, Αθήνα (ομιλία και αφίσα, Ιούνιος 2023).",
+  "— University of Oklahoma Computer Science Seminar (talk, 2023) and EuroGP, Madrid (poster, April 2022).": "— Σεμινάριο Πληροφορικής του Πανεπιστημίου της Οκλαχόμα (ομιλία, 2023) και EuroGP, Μαδρίτη (αφίσα, Απρίλιος 2022).",
+  "University of Oklahoma · 2024–25 and 2026–present": "Πανεπιστήμιο της Οκλαχόμα · 2024–25 και 2026–σήμερα",
+  "I’ve assisted with Theory of Computation and Data Networks. I’ll be a teaching assistant for Data Structures in spring 2027.": "Έχω υποστηρίξει τη διδασκαλία των μαθημάτων Θεωρία Υπολογισμού και Δίκτυα Δεδομένων. Το εαρινό εξάμηνο του 2027 θα είμαι βοηθός διδασκαλίας στο μάθημα Δομές Δεδομένων.",
+  "University of Oklahoma · 2022–24 and 2025–26": "Πανεπιστήμιο της Οκλαχόμα · 2022–24 και 2025–26",
+  "With support from AI2ES, I developed methods for learning from imbalanced data streams and studied how to distill random forests into smaller trees. I also co-advised an undergraduate researcher on how well these trees preserve explanations.": "Με την υποστήριξη του AI2ES, ανέπτυξα μεθόδους μάθησης από μη ισορροπημένες ροές δεδομένων και μελέτησα πώς η γνώση ενός random forest μπορεί να μεταφερθεί σε μικρότερα decision trees. Συνεπέβλεψα επίσης προπτυχιακό φοιτητή που μελέτησε σε ποιον βαθμό τα μοντέλα αυτά διατηρούν τις εξηγήσεις του αρχικού μοντέλου.",
+  "Athens University of Economics and Business · 2021–22": "Οικονομικό Πανεπιστήμιο Αθηνών · 2021–22",
+  "I assisted with Data Structures and Distributed Systems.": "Υποστήριξα τη διδασκαλία των μαθημάτων Δομές Δεδομένων και Κατανεμημένα Συστήματα.",
+  "I built retail applications for Android and Windows, using SQL Server and SQLite for storage and TCP/IP sockets for communication.": "Ανέπτυξα εφαρμογές λιανικής για Android και Windows, χρησιμοποιώντας SQL Server και SQLite για την αποθήκευση δεδομένων και υποδοχές TCP/IP για την επικοινωνία.",
+  "Education": "Σπουδές",
+  "2022–present · Norman, Oklahoma": "2022–σήμερα · Νόρμαν, Οκλαχόμα",
+  "Advisor:": "Επιβλέπων:",
+  "2021–22 · Athens, Greece": "2021–22 · Αθήνα, Ελλάδα",
+  "MSc in Computer Science": "Μεταπτυχιακό δίπλωμα στην Πληροφορική",
+  "Athens University of Economics and Business": "Οικονομικό Πανεπιστήμιο Αθηνών",
+  "Dr. Vana Kalogeraki": "Η Dr. Vana Kalogeraki",
+  "supervised my thesis on positive correlations between campaigns for influence maximization.": "επέβλεψε τη διπλωματική μου εργασία με θέμα τις θετικές συσχετίσεις μεταξύ εκστρατειών μεγιστοποίησης επιρροής.",
+  "2017–21 · Athens, Greece": "2017–21 · Αθήνα, Ελλάδα",
+  "BSc in Computer Science": "Πτυχίο Πληροφορικής",
+  "Dr. Katia Papakonstantinopoulou": "Η Dr. Katia Papakonstantinopoulou",
+  "and": "και ο",
+  "co-supervised my thesis on evolving monotone conjunctions, which led to our": "συνεπέβλεψαν την πτυχιακή μου εργασία για την εξέλιξη μονότονων συζεύξεων, από την οποία προέκυψε η",
+  "EuroGP paper": "δημοσίευσή μας στο EuroGP",
+  "Scholarships & reviewing": "Υποτροφίες και αξιολόγηση εργασιών",
+  "I received the Gallogly College of Engineering Scholarship in 2023–24 and 2024–25, and the AI/ML Computer Science Scholarship in fall 2023.": "Έλαβα την υποτροφία του Gallogly College of Engineering τα ακαδημαϊκά έτη 2023–24 και 2024–25 και την υποτροφία AI/ML του Τμήματος Πληροφορικής το φθινόπωρο του 2023.",
+  "Reviewer for ICLR 2027, WSDM 2027, IEEE CAI 2024, ECAI 2023 and IEEE CEC 2023.": "Κριτής εργασιών στα συνέδρια ICLR 2027, WSDM 2027, IEEE CAI 2024, ECAI 2023 και IEEE CEC 2023.",
+  "Technical skills": "Τεχνικές δεξιότητες",
+  "Programming": "Προγραμματισμός",
+  "Machine learning": "Μηχανική μάθηση",
+  "Data & explainability": "Δεδομένα και επεξηγησιμότητα",
+  "Development & writing": "Ανάπτυξη λογισμικού και συγγραφή",
+  "I’d love to hear from you about my work or a possible collaboration.": "Θα χαρώ να συζητήσουμε για την έρευνά μου ή για μια πιθανή συνεργασία.",
+  "© Pantia-Marina Alchirch": "© Πάντια-Μαρίνα Αλχίρχ",
+  "Main": "Κύρια πλοήγηση",
+  "Menu": "Μενού",
+  "Pantia-Marina Alchirch, home": "Πάντια-Μαρίνα Αλχίρχ, αρχική",
+  "View CV (PDF, new tab)": "Βιογραφικό στα αγγλικά (PDF, νέα καρτέλα)",
+  "PAKDD code on GitHub": "Κώδικας PAKDD στο GitHub",
+  "EuroGP code on GitLab": "Κώδικας EuroGP στο GitLab",
+  "Language": "Γλώσσα"
+};
+ const group = document.querySelector('.languages');
+ const translations = [];
+ function register(node) {
+   const original = node.nodeValue;
+   const key = original.trim();
+   if (Object.hasOwn(greek,key)) translations.push([node,original,original.replace(key,greek[key])]);
+ }
+ const walker = document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while (walker.nextNode()) {
+   if (!walker.currentNode.parentElement.closest('pre,script,.authors strong')) register(walker.currentNode);
+ }
+ register(document.querySelector('title').firstChild);
+ for(const attr of ['aria-label','alt']) {
+   document.querySelectorAll('['+attr+']').forEach(el=>register(el.getAttributeNode(attr)));
+ }
+ const buttons = group.querySelectorAll('button');
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+   const lang = button.lang;
+   if (document.documentElement.lang===lang) return;
+   const anchor = [...document.querySelectorAll('main section,main article,footer')].reverse()
+     .find(el=>el.getBoundingClientRect().top<=100);
+   const top = anchor?.getBoundingClientRect().top;
+   document.documentElement.lang=lang;
+   for (const [node,en,el] of translations) node.nodeValue=lang==='el'?el:en;
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   if(anchor) window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
+   if(typeof currentSection==='function') currentSection();
+ }));
+ group.hidden=false;
+})();
+</script>
 </body>
 </html>
