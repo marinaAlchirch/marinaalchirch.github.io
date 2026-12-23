@@ -26,6 +26,11 @@ html[lang=el] h1{font-size:clamp(2rem,3.9vw,3.3rem)}
 .actions{flex-wrap:wrap}
 @media(max-width:445px){.profiles a{width:min(42px,13vw)}}
 #eurogp{scroll-margin-top:18px}
+.more .presentations>li+li{margin-top:1.4rem}
+.more .presentations b{color:var(--ink)}
+.more .presentations ul{margin:.45rem 0 0;padding-left:1.25rem;list-style:circle}
+.more .presentations ul li{margin:.28rem 0;line-height:1.5}
+.presentations li::marker{color:var(--green)}
 </style>
 </head>
 <body>
@@ -167,10 +172,26 @@ html[lang=el] h1{font-size:clamp(2rem,3.9vw,3.3rem)}
    </div>
   </article>
   <details class="more"><summary>Talks &amp; posters</summary>
-   <ul>
-    <li><b>On Imbalanced Regression with Hoeffding Trees</b> — Greeks in AI, Athens (poster, July 2026), PAKDD/DSFA, Hong Kong (talk, June 2026), and DISC Annual Symposium, University of Oklahoma (poster, April 2026).</li>
-    <li><b>Positive Correlations Between Campaigns for Influence Maximization</b> — 5th Summit on Gender Equality in Computing, Athens (talk and poster, June 2023).</li>
-    <li><b>Evolving Monotone Conjunctions in Regimes Beyond Proved Convergence</b> — University of Oklahoma Computer Science Seminar (talk, 2023) and EuroGP, Madrid (poster, April 2022).</li>
+   <ul class="presentations">
+    <li><b lang="en">On Imbalanced Regression with Hoeffding Trees</b>
+     <ul>
+      <li>Gallogly College of Engineering (GCoE) Board of Advisors Poster Fair, University of Oklahoma · Poster · October 29, 2026</li>
+      <li>Greeks in AI, Athens · Poster · July 2026</li>
+      <li>PAKDD, DSFA Special Session, Hong Kong · Talk · June 2026</li>
+      <li>DISC Annual Symposium, University of Oklahoma · Poster · April 2026</li>
+     </ul>
+    </li>
+    <li><b lang="en">Positive Correlations Between Campaigns for Influence Maximization</b>
+     <ul>
+      <li>5th Summit on Gender Equality in Computing, Athens · Talk and poster · June 2023</li>
+     </ul>
+    </li>
+    <li><b lang="en">Evolving Monotone Conjunctions in Regimes Beyond Proved Convergence</b>
+     <ul>
+      <li>Computer Science Seminar, University of Oklahoma · Talk · 2023</li>
+      <li>EuroGP, Madrid · Poster · April 2022</li>
+     </ul>
+    </li>
    </ul>
   </details>
  </section>
@@ -250,9 +271,6 @@ html[lang=el] h1{font-size:clamp(2rem,3.9vw,3.3rem)}
   ", Dimitrios I. Diochnos and Katia Papakonstantinopoulou": ", Dimitrios I. Diochnos και Katia Papakonstantinopoulou",
   "We tested whether an evolutionary algorithm could learn a simple class of Boolean functions under a wider range of input distributions than existing proofs covered. Our experiments showed convergence beyond those known cases.": "Εξετάσαμε αν ένας εξελικτικός αλγόριθμος μπορεί να μάθει μια απλή κλάση συναρτήσεων Boole για περισσότερες κατανομές εισόδου από όσες κάλυπταν οι υπάρχουσες αποδείξεις. Στα πειράματά μας παρατηρήσαμε σύγκλιση και πέρα από τις ήδη γνωστές περιπτώσεις.",
   "Talks & posters": "Ομιλίες και αφίσες",
-  "— Greeks in AI, Athens (poster, July 2026), PAKDD/DSFA, Hong Kong (talk, June 2026), and DISC Annual Symposium, University of Oklahoma (poster, April 2026).": "— Greeks in AI, Αθήνα (αφίσα, Ιούλιος 2026), PAKDD/DSFA, Χονγκ Κονγκ (ομιλία, Ιούνιος 2026) και ετήσιο συμπόσιο DISC, Πανεπιστήμιο της Οκλαχόμα (αφίσα, Απρίλιος 2026).",
-  "— 5th Summit on Gender Equality in Computing, Athens (talk and poster, June 2023).": "— 5ο Summit on Gender Equality in Computing, Αθήνα (ομιλία και αφίσα, Ιούνιος 2023).",
-  "— University of Oklahoma Computer Science Seminar (talk, 2023) and EuroGP, Madrid (poster, April 2022).": "— Σεμινάριο Πληροφορικής του Πανεπιστημίου της Οκλαχόμα (ομιλία, 2023) και EuroGP, Μαδρίτη (αφίσα, Απρίλιος 2022).",
   "University of Oklahoma · 2024–25 and 2026–present": "Πανεπιστήμιο της Οκλαχόμα · 2024–25 και 2026–σήμερα",
   "I’ve assisted with Theory of Computation and Data Networks. I’ll be a teaching assistant for Data Structures in spring 2027.": "Έχω υποστηρίξει τη διδασκαλία των μαθημάτων Θεωρία Υπολογισμού και Δίκτυα Δεδομένων. Το εαρινό εξάμηνο του 2027 θα είμαι βοηθός διδασκαλίας στο μάθημα Δομές Δεδομένων.",
   "University of Oklahoma · 2022–24 and 2025–26": "Πανεπιστήμιο της Οκλαχόμα · 2022–24 και 2025–26",
@@ -293,7 +311,14 @@ html[lang=el] h1{font-size:clamp(2rem,3.9vw,3.3rem)}
   "How does the distribution of examples affect what an evolutionary algorithm can learn? In our EuroGP 2022 paper, we explored this question for monotone conjunctions.": "Πώς επηρεάζει η κατανομή των παραδειγμάτων το τι μπορεί να μάθει ένας εξελικτικός αλγόριθμος; Στην εργασία μας στο EuroGP 2022 εξετάσαμε το ερώτημα αυτό για μονότονες συζεύξεις.",
   "I study how decision trees learn from imbalanced data streams, where some outcomes occur only rarely. My broader research interests include online learning, interpretable machine learning, and evolvability.": "Μελετώ πώς μαθαίνουν τα decision trees από μη ισορροπημένες ροές δεδομένων, όπου ορισμένες τιμές εμφανίζονται σπάνια. Στα ευρύτερα ερευνητικά μου ενδιαφέροντα περιλαμβάνονται η μάθηση σε ροές δεδομένων, η ερμηνεύσιμη μηχανική μάθηση και το evolvability.",
   "With support from AI2ES, I developed methods for learning from imbalanced data streams and explored interpretability in tree-based models. I also co-supervised an undergraduate researcher.": "Με την υποστήριξη του AI2ES, ανέπτυξα μεθόδους μάθησης από μη ισορροπημένες ροές δεδομένων και μελέτησα την ερμηνευσιμότητα των tree-based models. Συμμετείχα επίσης στην επίβλεψη της ερευνητικής εργασίας ενός προπτυχιακού φοιτητή.",
-  "Research methods": "Ερευνητικές μέθοδοι"
+  "Research methods": "Ερευνητικές μέθοδοι",
+  "Gallogly College of Engineering (GCoE) Board of Advisors Poster Fair, University of Oklahoma · Poster · October 29, 2026": "Έκθεση αφισών στη συνάντηση της Συμβουλευτικής Επιτροπής του Gallogly College of Engineering (GCoE), Πανεπιστήμιο της Οκλαχόμα · Αφίσα · 29 Οκτωβρίου 2026",
+  "Greeks in AI, Athens · Poster · July 2026": "Greeks in AI, Αθήνα · Αφίσα · Ιούλιος 2026",
+  "PAKDD, DSFA Special Session, Hong Kong · Talk · June 2026": "PAKDD, ειδική συνεδρία DSFA, Χονγκ Κονγκ · Ομιλία · Ιούνιος 2026",
+  "DISC Annual Symposium, University of Oklahoma · Poster · April 2026": "Ετήσιο συμπόσιο DISC, Πανεπιστήμιο της Οκλαχόμα · Αφίσα · Απρίλιος 2026",
+  "5th Summit on Gender Equality in Computing, Athens · Talk and poster · June 2023": "5th Summit on Gender Equality in Computing, Αθήνα · Ομιλία και αφίσα · Ιούνιος 2023",
+  "Computer Science Seminar, University of Oklahoma · Talk · 2023": "Σεμινάριο Πληροφορικής, Πανεπιστήμιο της Οκλαχόμα · Ομιλία · 2023",
+  "EuroGP, Madrid · Poster · April 2022": "EuroGP, Μαδρίτη · Αφίσα · Απρίλιος 2022"
 };
  const group = document.querySelector('.languages');
  const translations = [];
